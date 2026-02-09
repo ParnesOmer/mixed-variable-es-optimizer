@@ -1,8 +1,27 @@
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-results/*.csv
-results/*.json
-results/*.npy
-results/*.npz
+
+# Virtual environments (אם יהיו בעתיד)
+venv/
+.env/
+
+# IDE / Editors
+.vscode/
+.idea/
+
+# Results and generated data
+results/
+*.csv
+*.json
+results/results.csv
+results/summary_results.csv
+results/typical_histories.json
+
+# OS files
+.DS_Store
+Thumbs.db
+דוח סיכום.pdf
+*.zip

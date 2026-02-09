@@ -17,7 +17,7 @@ def mutate_y(y, sigma_r, rng):
     return y + sigma_r * rng.normal(size=y.shape)
 
 
-def mutate_z(z, rng, p_z=0.3, k_min=1, k_max=3, step=1):
+def mutate_z(z, rng, p_z=0.9, k_min=1, k_max=3, step=1):
     """
     Mutate integer variables with probability p_z.
     

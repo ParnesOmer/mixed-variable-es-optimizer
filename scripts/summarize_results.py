@@ -1,15 +1,18 @@
 """Read results CSV and print summary stats + typical seed per instance."""
-import argparse
 import sys
 from pathlib import Path
 
-import numpy as np
+_root = Path(__file__).resolve()
+_root = _root.parents[2] if "debug" in _root.parts else _root.parents[1]
+if str(_root) not in sys.path:
+    sys.path.insert(0, str(_root))
 
-_script_dir = Path(__file__).resolve().parent
-if str(_script_dir) not in sys.path:
-    sys.path.insert(0, str(_script_dir))
-from _script_utils import ensure_src_on_path
+from scripts._script_utils import ensure_src_on_path
 ensure_src_on_path()
+
+import argparse
+
+import numpy as np
 
 
 def main():
@@ -17,7 +20,7 @@ def main():
     p.add_argument("--csv", type=str, default="results/results.csv")
     args = p.parse_args()
 
-    root = Path(__file__).resolve().parents[1]
+    root = _root
     csv_path = root / args.csv
 
     import csv as csv_module

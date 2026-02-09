@@ -1,17 +1,20 @@
 """Re-run typical seed per instance and save fhistory_best to JSON."""
-import argparse
-import csv as csv_module
-import json
 import sys
 from pathlib import Path
 
-import numpy as np
+_root = Path(__file__).resolve()
+_root = _root.parents[2] if "debug" in _root.parts else _root.parents[1]
+if str(_root) not in sys.path:
+    sys.path.insert(0, str(_root))
 
-_script_dir = Path(__file__).resolve().parent
-if str(_script_dir) not in sys.path:
-    sys.path.insert(0, str(_script_dir))
-from _script_utils import ensure_src_on_path
+from scripts._script_utils import ensure_src_on_path
 ensure_src_on_path()
+
+import argparse
+import csv as csv_module
+import json
+
+import numpy as np
 
 from src.es_mixed import run_one
 
@@ -23,8 +26,7 @@ def main():
     p.add_argument("--out", type=str, default="results/typical_histories.json")
     args = p.parse_args()
 
-    root = Path(__file__).resolve().parents[1]
-    csv_path = root / args.csv
+    csv_path = _root / args.csv
     rows = []
     with open(csv_path, newline="") as f:
         r = csv_module.DictReader(f)
@@ -94,7 +96,7 @@ def main():
     }
 
     out = {"meta": meta, "instances": instances}
-    out_path = root / args.out
+    out_path = _root / args.out
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w") as f:
         json.dump(out, f, indent=0)
